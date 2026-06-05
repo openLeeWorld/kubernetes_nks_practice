@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: web-app-lb
+  namespace: lab-day1
+  annotations:
+    # NCP NKS 전용 어노테이션 (로드밸런서 타입 지정)
+    service.beta.kubernetes.io/ncloud-load-balancer-layer-type: "4"
+spec:
+  type: LoadBalancer
+  selector:
+    app: web-app
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP

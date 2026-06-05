@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-demo
+  namespace: lab-day1
+spec:
+  containers:
+  - name: app
+    image: busybox
+    command: ["sh", "-c", "env | grep -E 'APP_ENV|LOG_LEVEL|DB_HOST'; sleep 3600"]
+    envFrom:
+    - configMapRef:
+        name: app-config
