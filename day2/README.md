@@ -567,3 +567,21 @@ Public IP — LB에 연결된 공인 IP
 ```
 
 이 커리큘럼을 완수하시면 클라우드 네이티브 엔지니어링의 실무 핵심 레이어 — 오케스트레이션, 관찰가능성, 보안, 서비스 메시까지 실제 인프라로 체험하신 것입니다.
+
+### grafana 참고사항
+
+```txt
+Get Grafana 'admin' user password by running:
+kubectl --namespace monitoring get secrets monitoring-grafana -o jsonpath="{.data.admin-password}" | base64 -d ; echo
+
+Access Grafana local instance:
+
+export POD_NAME=$(kubectl --namespace monitoring get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=monitoring" -oname)
+kubectl --namespace monitoring port-forward $POD_NAME 3000
+
+Get your grafana admin user password by running:
+
+kubectl get secret --namespace monitoring -l app.kubernetes.io/component=admin-secret -o jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo
+
+Visit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create & configure Alertmanager and Prometheus instances using the Operator.
+```

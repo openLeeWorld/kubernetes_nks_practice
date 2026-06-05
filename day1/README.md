@@ -69,6 +69,9 @@ EOF
 ```bash
 # https://guide.ncloud-docs.com/docs/k8s-iam-auth-kubeconfig
 # create-kubeconfig 참조
+# 다음 명령어 예시
+# ncp-iam-authenticator create-kubeconfig --region KR --clusterUuid <your cluster uuid> --output kubeconfig.yaml
+# ncp-iam-authenticator update-kubeconfig --region KR --clusterUuid <your cluster uuid>
 
 mkdir -p ~/.kube
 # 다운로드한 파일을 ~/.kube/config로 복사
