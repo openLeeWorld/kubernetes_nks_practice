@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pi-calculator
+  namespace: lab-day2
+spec:
+  completions: 5          # 총 5번 성공적으로 완료되어야 Job 종료
+  parallelism: 2          # 동시에 2개 파드 병렬 실행
+  backoffLimit: 3         # 실패 시 최대 3번까지 재시도
+  ttlSecondsAfterFinished: 120  # 완료 후 120초 뒤 자동 삭제
+  template:
+    spec:
+      restartPolicy: Never      # Job은 반드시 Never 또는 OnFailure
+      containers:
+      - name: pi
+        image: perl:5.34
+        command:
+        - perl
+        - -Mbignum=bpi
+        - -wle
+        - "print bpi(2000)"
+        resources:
+          requests:
+            cpu: "200m"
+            memory: "64Mi"

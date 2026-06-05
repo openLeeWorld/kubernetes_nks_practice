@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: log-cleanup
+  namespace: lab-day2
+spec:
+  schedule: "*/2 * * * *"       # 2분마다 실행 (테스트용, 실무는 "0 2 * * *" 등)
+  concurrencyPolicy: Forbid     # 이전 Job이 끝나지 않으면 새 Job 실행 안 함
+  successfulJobsHistoryLimit: 3 # 성공한 Job 히스토리 3개만 보존
+  failedJobsHistoryLimit: 1     # 실패한 Job 히스토리 1개만 보존
+  startingDeadlineSeconds: 60   # 예정 시간 60초 내 시작 못하면 스킵
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+          - name: cleanup
+            image: busybox
+            command:
+            - sh
+            - -c
+            - |
+              echo "[$(date)] Starting log cleanup job"
+              echo "[$(date)] Cleaned up $(shuf -i 100-999 -n 1) log files"
+              echo "[$(date)] Job completed successfully"

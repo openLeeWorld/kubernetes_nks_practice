@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fail-test
+  namespace: lab-day2
+spec:
+  completions: 1
+  backoffLimit: 2          # 2번 재시도 후 최종 실패
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: fail
+        image: busybox
+        command: ["sh", "-c", "echo 'attempting...'; exit 1"]  # 의도적 실패

@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db-allow-backend-only
+  namespace: lab-day2
+spec:
+  podSelector:
+    matchLabels:
+      tier: db             # 이 정책이 적용될 파드 (db)
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          tier: backend    # backend 파드에서 오는 트래픽만 허용
+    ports:
+    - protocol: TCP
+      port: 80

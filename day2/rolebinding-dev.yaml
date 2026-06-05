@@ -1,0 +1,13 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: dev-robot-binding
+  namespace: lab-day2
+subjects:
+- kind: ServiceAccount
+  name: dev-robot
+  namespace: lab-day2
+roleRef:
+  kind: Role
+  apiGroup: rbac.authorization.k8s.io
+  name: pod-reader

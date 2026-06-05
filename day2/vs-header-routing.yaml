@@ -1,0 +1,21 @@
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: reviews
+  namespace: lab-istio
+spec:
+  hosts:
+  - reviews
+  http:
+  - match:
+    - headers:
+        end-user:
+          exact: jason       # HTTP 헤더 기반 매칭
+    route:
+    - destination:
+        host: reviews
+        subset: v2           # jason만 v2(검은 별)
+  - route:
+    - destination:
+        host: reviews
+        subset: v1           # 나머지는 v1(별 없음)
